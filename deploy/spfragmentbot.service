@@ -1,0 +1,25 @@
+[Unit]
+Description=Fragment double-pinyin auction broadcaster
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=spfragmentbot
+Group=spfragmentbot
+WorkingDirectory=/opt/spfragmentbot
+ExecStart=/opt/spfragmentbot/.venv/bin/python /opt/spfragmentbot/main.py
+Restart=always
+RestartSec=15
+TimeoutStopSec=30
+Environment=PYTHONUNBUFFERED=1
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/spfragmentbot/data /opt/spfragmentbot/logs /opt/spfragmentbot/backups
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target
